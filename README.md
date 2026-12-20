@@ -1,9 +1,4 @@
-██╗  ██╗██╗     ██╗ ██████╗██╗  ██╗
-██║ ██╔╝██║     ██║██╔════╝██║ ██╔╝
-█████╔╝ ██║     ██║██║     █████╔╝
-██╔═██╗ ██║     ██║██║     ██╔═██╗
-██║  ██╗███████╗██║╚██████╗██║  ██╗
-╚═╝  ╚═╝╚══════╝╚═╝ ╚═════╝╚═╝  ╚═╝
+<img width="768" height="288" alt="klick-banner" src="https://github.com/user-attachments/assets/7a932a83-3945-4678-afc0-5871da85b96c" />
 
 **A free, ad-free Android TV remote that puts your television controls right in your pocket.**
 
