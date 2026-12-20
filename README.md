@@ -1,4 +1,9 @@
-# Klick — Your TV. Your Phone. One Connection.
+██╗  ██╗██╗     ██╗ ██████╗██╗  ██╗
+██║ ██╔╝██║     ██║██╔════╝██║ ██╔╝
+█████╔╝ ██║     ██║██║     █████╔╝
+██╔═██╗ ██║     ██║██║     ██╔═██╗
+██║  ██╗███████╗██║╚██████╗██║  ██╗
+╚═╝  ╚═╝╚══════╝╚═╝ ╚═════╝╚═╝  ╚═╝
 
 **A free, ad-free Android TV remote that puts your television controls right in your pocket.**
 
