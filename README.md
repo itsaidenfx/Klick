@@ -1,81 +1,223 @@
-# Klick MAIN — Android TV Remote
+# Klick — Your TV. Your Phone. One Connection.
 
-Klick MAIN is the original Klick TV remote app: a free, ad-free Android remote that controls TVs on your local Wi-Fi network. No accounts, no cloud, no subscriptions.
+**A free, ad-free Android TV remote that puts your television controls right in your pocket.**
 
-> **Note:** SABER cybersecurity toolkit integration removed for open source release. This is the plain TV remote app only.
+Klick transforms your Android phone into a universal smart TV remote. Discover compatible televisions over your local Wi-Fi network, connect directly, navigate your TV, control media playback, launch apps, and type using your phone's keyboard.
 
-## Features
+No subscriptions. No advertisements. No unnecessary accounts. Just your phone and your TV.
 
-- **Local network only** — discovers TVs on your Wi-Fi; no cloud services or sign-in
-- **Phones as a keyboard** — tap the keyboard button in the remote header to type on the TV from your phone
-- **Four remote modes** — D-pad, touchpad, media, and apps, swipeable with a floating tab dock
-- **Real TV protocols** — native support for Android TV / Google TV, Samsung, LG webOS, and Roku TVs
-- **Phone-sized design** — dark charcoal theme with a teal accent, glass surfaces, haptic keys, and reduced-motion support
+---
 
-## Supported TVs
+## ✨ Why Klick?
 
-| Platform | Discovery | Pairing | Control |
-|----------|-----------|---------|---------|
-| Android TV / Google TV | TLS 6467 + DIAL 8008 probe | 6-character code shown on the TV | TLS 6466 (protobuf remote protocol) |
-| Samsung (Tizen) | WebSocket 8001/8002 probe | Allow prompt on the TV (token saved) | WebSocket remote + app launch |
-| LG (webOS) | SSAP port 3000 probe | Pairing prompt on the TV (client key saved) | SSAP remote, pointer socket, IME text |
-| Roku | ECP port 8060 probe | None | ECP keypress and literal text |
+Most TV remote apps are filled with advertisements, subscriptions, and unnecessary features.
 
-Text input requires a search box or text field to be open and focused on the TV. Runtime pairing, key presses, and text input have not been verified against every TV model.
+Klick takes a different approach.
 
-## Project structure
+- **Completely Free** — No subscriptions, premium unlocks, or hidden costs.
+- **Zero Advertisements** — A clean experience without interruptions.
+- **Local Connectivity** — Communicates with compatible TVs over your local network.
+- **No Account Required** — No registration or sign-in.
+- **Privacy Focused** — No cloud-based remote-control infrastructure.
+- **Designed for Android** — A modern interface built around simplicity and usability.
 
-```
+---
+
+## 🚀 Features
+
+### 📡 Smart TV Discovery
+Automatically discover compatible televisions connected to your local Wi-Fi network.
+
+### 🎮 Multiple Remote Modes
+
+| Mode | Description |
+|---|---|
+| D-pad | Navigate menus and control your TV |
+| Touchpad | Navigate using touch gestures |
+| Media | Control playback and media functions |
+| Apps | Access supported TV applications |
+
+### ⌨️ Phone Keyboard
+Type directly on your television using your phone's keyboard. No more navigating individual letters with your TV remote.
+
+### 📺 Multi-Platform Support
+Designed with native communication protocols for multiple smart TV platforms.
+
+### 🎨 Modern Interface
+- Dark charcoal interface
+- Teal accent system
+- Glass-inspired UI components
+- Haptic feedback
+- Smooth animations
+- Reduced-motion support
+
+---
+
+## 📺 Supported Smart TV Platforms
+
+| TV Platform | Discovery | Pairing | Control |
+|---|---|---|---|
+| Android TV / Google TV | TLS + DIAL | 6-character pairing code | Native remote protocol |
+| Samsung Tizen | WebSocket | TV authorization prompt | Remote commands + app launch |
+| LG webOS | SSAP | TV pairing prompt | Remote, pointer + text input |
+| Roku | ECP | Not required | Keypress + text input |
+
+**Compatibility note:** Actual functionality can vary depending on TV model, firmware, and network configuration. Runtime pairing and control have not been verified across every supported device.
+
+---
+
+## 🔧 Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Kotlin | Primary programming language |
+| Jetpack Compose | Modern declarative UI |
+| Material Design | UI components |
+| Room Database | Local data persistence |
+| Hilt | Dependency injection |
+| Coroutines | Asynchronous operations |
+| Gradle Kotlin DSL | Build configuration |
+| Android Networking APIs | Local network communication |
+
+---
+
+## 🏗️ Project Architecture
+
+```text
 app/src/main/java/com/unimoteclone/
+│
 ├── data/
-│   ├── dao/ entity/ database/   # Room storage for saved TVs and settings
-│   ├── network/                 # Discovery, pairing, and per-TV protocols
-│   └── repository/              # Repository implementations
-├── di/                          # Hilt modules
+│   ├── dao/
+│   ├── entity/
+│   ├── database/
+│   ├── network/
+│   └── repository/
+│
+├── di/
+│
 ├── domain/
-│   ├── model/                   # Remote commands, TV models, settings
-│   └── repository/              # Repository interfaces
+│   ├── model/
+│   └── repository/
+│
 └── presentation/
-    ├── component/               # Shared UI: glass surfaces, D-pad, tab dock, cards
-    ├── navigation/              # Onboarding → discovery → pairing → remote
-    ├── screen/                  # Onboarding, discovery, pairing, remote + phone keyboard
-    └── theme/                   # Color scheme, typography, motion tokens
+    ├── component/
+    ├── navigation/
+    ├── screen/
+    │   ├── discovery/
+    │   ├── onboarding/
+    │   ├── pairing/
+    │   └── remote/
+    │
+    └── theme/
 ```
 
-## Requirements
+---
+
+## 📋 Requirements
 
 - Android Studio Koala (2024.1.1) or newer
 - JDK 17
 - Android SDK 34
-- A phone on the same Wi-Fi network as the TV
-
-## Building
-
-Open `Klick_MAIN` in Android Studio and let Gradle sync, or build from the command line:
-
-```bash
-# Windows
-gradlew.bat :app:assembleDebug
-
-# macOS / Linux
-./gradlew :app:assembleDebug
-```
-
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install` or run it from Android Studio.
-
-## Permissions
-
-- **Nearby Wi-Fi devices** (Android 13+) or **Location** (Android 12 and below) — needed to find TVs on the local network
-- **Network / Wi-Fi / multicast** — SSDP discovery and local connections to the TV
-- **Vibrate** — haptic feedback on remote keys
-
-`res/xml/network_security_config.xml` permits cleartext HTTP on the local network, which Roku ECP and DIAL discovery require.
-
-## Open-source notes
-
-- `local.properties` in this folder points at the local Android SDK and is machine-specific; exclude it from any public repository.
-- No license file is bundled yet — add one before publishing.
+- An Android device
+- A compatible Smart TV
+- Both devices connected to the same local Wi-Fi network
 
 ---
 
-Klick MAIN is an unofficial remote and is not affiliated with Google, Samsung, LG, or Roku. Protocol details may change without notice.
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/itsaidenfx/Klick.git
+```
+
+### 2. Open the project
+
+Open the cloned project in Android Studio.
+
+### 3. Sync Gradle
+
+Allow Android Studio to download the required dependencies and synchronize the project.
+
+### 4. Build the application
+
+**Windows:**
+
+```powershell
+.\gradlew.bat :app:assembleDebug
+```
+
+**macOS / Linux:**
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+### 5. Install
+
+The generated debug APK will be available at:
+
+```text
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+Install using Android Debug Bridge:
+
+```bash
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## 🔐 Permissions & Privacy
+
+Klick requires certain Android permissions to communicate with televisions on your local network.
+
+| Permission | Purpose |
+|---|---|
+| Nearby Wi-Fi devices | Local device discovery |
+| Location (older Android versions) | Required for certain Wi-Fi discovery APIs |
+| Network access | Communicating with compatible televisions |
+| Multicast | Local network device discovery |
+| Vibration | Haptic feedback |
+
+Klick is designed around local network communication rather than cloud-based remote control.
+
+The application does not require user registration or an account.
+
+---
+
+## 🛣️ Project Vision
+
+Klick aims to make controlling a Smart TV from an Android phone simple, accessible, and frustration-free.
+
+The long-term vision is to create a reliable, lightweight, and genuinely free TV remote experience without the unnecessary complexity found in many existing remote-control applications.
+
+---
+
+## 🤝 Contributing
+
+Contributions, bug reports, feature suggestions, and improvements are welcome.
+
+If you find a problem or have an idea that could improve Klick, feel free to open an issue or submit a pull request.
+
+---
+
+## 📄 License
+
+This project includes a LICENSE file. Please refer to it for the applicable licensing terms.
+
+---
+
+## ⚠️ Disclaimer
+
+Klick is an independent, unofficial application and is not affiliated with, endorsed by, or sponsored by Google, Android, Samsung, LG, or Roku.
+
+All trademarks and product names belong to their respective owners.
+
+---
+
+**Klick — Your TV. Your Phone. One Connection.**
+
+Made with ❤️ for a better TV experience.
