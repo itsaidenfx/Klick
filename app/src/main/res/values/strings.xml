@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Klick</string>
+    <string name="connect_to_tv">Connect to your TV</string>
+    <string name="discover_devices">Searching for TVs...</string>
+    <string name="no_devices_found">No TVs found</string>
+    <string name="tap_to_refresh">Tap to refresh</string>
+    <string name="pairing_instructions">Enter the code displayed on your TV</string>
+    <string name="volume">Volume</string>
+    <string name="muted">Muted</string>
+</resources>
